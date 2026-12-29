@@ -4,7 +4,7 @@ export default function Timeline({ items, type = 'experience' }) {
   return (
     <div className="relative">
       {/* Vertical line */}
-      <div className="absolute left-8 top-0 bottom-0 w-px">
+      <div className="absolute left-4 sm:left-8 top-0 bottom-0 w-px">
         <motion.div
           className="w-full bg-gradient-to-b from-cyan-400 via-purple-600 to-transparent"
           initial={{ scaleY: 0, originY: 0 }}
@@ -15,7 +15,7 @@ export default function Timeline({ items, type = 'experience' }) {
         />
       </div>
 
-      <div className="space-y-12 pl-20">
+      <div className="space-y-12 pl-12 sm:pl-20">
         {items.map((item, i) => (
           <motion.div
             key={i}
@@ -26,7 +26,7 @@ export default function Timeline({ items, type = 'experience' }) {
             transition={{ duration: 0.7, delay: i * 0.15 }}
           >
             {/* Timeline dot */}
-            <div className="absolute -left-[52px] top-6 z-10">
+            <div className="absolute -left-[42px] sm:-left-[52px] top-6 z-10">
               <motion.div
                 className="relative w-5 h-5"
                 animate={{ scale: [1, 1.3, 1] }}
@@ -49,7 +49,7 @@ export default function Timeline({ items, type = 'experience' }) {
                   </h3>
                   <p className="text-cyan-400 text-sm font-medium mt-0.5">{item.org}</p>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span className="inline-block px-3 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
                     {item.period}
                   </span>

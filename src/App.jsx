@@ -253,7 +253,7 @@ function Navbar({ dark, onToggleDark }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="md:hidden absolute top-full left-0 right-0 glass border-t border-white/10 py-4"
+            className="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-gray-950 border-y border-gray-200 dark:border-white/10 shadow-xl py-4"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -269,6 +269,15 @@ function Navbar({ dark, onToggleDark }) {
                 {link.label}
               </a>
             ))}
+            <a
+              href={`${import.meta.env.BASE_URL}Shyam_Dua_Resume.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="mx-6 mt-3 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold"
+            >
+              Resume <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -850,7 +859,7 @@ export default function App() {
       <AnimatedBackground dark={dark} />
       <Navbar dark={dark} onToggleDark={() => setDark(d => !d)} />
 
-      <main className="relative z-10">
+      <main className="relative z-10 overflow-x-clip">
         <HeroSection />
         <AboutSection />
         <SkillsSection />
