@@ -204,12 +204,34 @@ function ToolsIcon() {
   );
 }
 
+function TelephonyIcon() {
+  return (
+    <svg viewBox="0 0 80 80" className="w-16 h-16">
+      {/* Handset */}
+      <motion.path
+        d="M26 20 L34 20 L38 31 L32 35 Q36 44 45 48 L49 42 L60 46 L60 54 Q60 60 54 60 Q20 57 20 26 Q20 20 26 20 Z"
+        fill="rgba(0,212,255,0.1)" stroke="#00d4ff" strokeWidth="1.5" strokeLinejoin="round"
+        animate={{ rotate: [0, -6, 6, -6, 0] }} style={{ transformOrigin: '40px 40px' }}
+        transition={{ duration: 0.6, repeat: Infinity, repeatDelay: 1.8 }}
+      />
+      {/* Signal waves */}
+      {['M46 28 Q52 30 53 36', 'M48 20 Q59 23 61 34', 'M50 12 Q66 16 69 32'].map((d, i) => (
+        <motion.path key={i} d={d} fill="none" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round"
+          animate={{ opacity: [0.15, 1, 0.15] }}
+          transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.25 }}
+        />
+      ))}
+    </svg>
+  );
+}
+
 const iconMap = {
   testing: TestingIcon,
   automation: AutomationIcon,
   api: APIIcon,
   database: DatabaseIcon,
   security: SecurityIcon,
+  telephony: TelephonyIcon,
   tools: ToolsIcon,
 };
 

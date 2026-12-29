@@ -61,7 +61,7 @@ function CertBadgeSVG({ color = '#00d4ff', index = 0 }) {
   );
 }
 
-export default function CertificationCard({ title, issuer, index = 0 }) {
+export default function CertificationCard({ title, issuer, status = 'Certified', index = 0 }) {
   const colors = ['#00d4ff', '#7c3aed'];
   const color = colors[index % colors.length];
 
@@ -90,7 +90,7 @@ export default function CertificationCard({ title, issuer, index = 0 }) {
         transition={{ duration: 2, repeat: Infinity }}
       >
         <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block" />
-        Certified
+        {status}
       </motion.div>
     </motion.div>
   );

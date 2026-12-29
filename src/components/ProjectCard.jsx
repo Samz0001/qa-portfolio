@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Code2 } from 'lucide-react';
 import ProjectAnimationSVG from './ProjectAnimationSVG';
 
-export default function ProjectCard({ title, description, tech, delay = 0 }) {
+export default function ProjectCard({ title, subtitle, description, tech, delay = 0 }) {
   return (
     <motion.div
       className="glass rounded-2xl overflow-hidden group relative hover:border-cyan-400/30 transition-all duration-500"
@@ -26,6 +26,8 @@ export default function ProjectCard({ title, description, tech, delay = 0 }) {
             <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">{title}</h3>
           </div>
         </div>
+
+        {subtitle && <p className="text-cyan-400 text-xs font-mono mb-3">{subtitle}</p>}
 
         <p className="text-gray-400 text-sm leading-relaxed mb-4">{description}</p>
 

@@ -31,75 +31,102 @@ const SKILLS_DATA = [
   {
     title: 'Testing',
     iconType: 'testing',
-    skills: ['Manual Testing', 'Functional Testing', 'Regression Testing', 'Smoke Testing', 'STLC'],
+    skills: ['Manual', 'Functional', 'Regression', 'End-to-End', 'Black Box', 'Security', 'Test Case Design', 'Defect Life Cycle', 'SDLC', 'STLC'],
   },
   {
     title: 'Automation Testing',
     iconType: 'automation',
-    skills: ['Selenium WebDriver', 'Playwright', 'UiPath', 'Test Automation'],
+    skills: ['Playwright', 'Selenium WebDriver', 'UiPath'],
   },
   {
     title: 'API Testing',
     iconType: 'api',
-    skills: ['Postman', 'REST APIs', 'GraphQL', 'DigiLocker APIs', 'Schema Validation'],
+    skills: ['Postman', 'GraphQL', 'Schema Validation', 'DigiLocker APIs'],
   },
   {
     title: 'Database Testing',
     iconType: 'database',
-    skills: ['PostgreSQL', 'SQL Queries', 'Data Validation', 'DB Testing'],
+    skills: ['SQL', 'PostgreSQL'],
   },
   {
-    title: 'Security Testing',
-    iconType: 'security',
-    skills: ['Security Testing', 'Vulnerability Assessment', 'Auth Testing'],
+    title: 'Telephony',
+    iconType: 'telephony',
+    skills: ['Asterisk', 'FreePBX', 'VoIP'],
   },
   {
-    title: 'Tools & Tech',
+    title: 'Tools & Languages',
     iconType: 'tools',
-    skills: ['Jira', 'Git', 'JavaScript', 'HTML', 'CSS', 'Kanban', 'Agile/Scrum'],
+    skills: ['JMeter', 'Git', 'GitHub', 'JavaScript', 'HTML', 'CSS'],
   },
 ];
 
 const EXPERIENCE_DATA = [
   {
-    title: 'Quality Assurance Intern',
-    org: 'Zeonix Global Private Limited',
-    period: 'Jan 2026 – Present',
+    title: 'Junior QA Engineer',
+    org: 'Zeonix Global Pvt. Ltd.',
+    period: 'Aug 2026 – Present',
     location: 'Chandigarh',
     bullets: [
-      'Performed manual, functional, regression, API, and database testing for ZeoCRM, ZeoVerify, ZeoSign, and ZeoForex platforms.',
-      'Built automation test flows using Selenium and Playwright to improve regression coverage and reduce repeated manual testing.',
-      'Tested APIs using Postman by validating status codes, response schemas, business logic, and DigiLocker integrations.',
-      'Debugged AI Chatbot and Voice Bot flows by validating intent mapping, NLU accuracy, and conversational logic.',
-      'Reported defects, tracked bugs in Kanban, generated test reports, and supported Agile/Scrum release validation.',
+      'Design and execute functional, regression, API and database test cases.',
+      'Extend Playwright and Selenium suites to improve regression coverage.',
+      'Validate APIs in Postman, including response schemas, business logic and DigiLocker integrations.',
+      'Report and track defects, retest fixes and support releases.',
+    ],
+  },
+  {
+    title: 'Quality Assurance Intern',
+    org: 'Zeonix Global Pvt. Ltd.',
+    period: 'Jan 2026 – Jul 2026',
+    location: 'Chandigarh',
+    bullets: [
+      'Performed manual, API and database testing and built first automation flows.',
+      'Tested AI chatbot and voice bot intent mapping, NLU accuracy and conversation logic.',
     ],
   },
 ];
 
 const PROJECTS_DATA = [
   {
-    title: 'ZeoGenie',
+    title: 'ZeoCRM',
+    subtitle: 'Recruitment and Immigration CRM',
     description:
-      'Selenium WebDriver-based automation workflows to automatically fill university application forms with dynamic field handling, validation, and user interaction testing.',
-    tech: ['Selenium', 'JavaScript', 'WebDriver', 'Form Automation'],
+      'Built Playwright scripts covering the full flow from inquiry creation to university commission invoice, using the Page Object Model and fallback selectors to test application tracking and payments.',
+    tech: ['Playwright', 'Page Object Model', 'E2E Testing', 'Payment Flows'],
   },
   {
     title: 'ZeoVerify',
+    subtitle: 'Document Verification',
     description:
-      'Validated DigiLocker, OCR, digital signature, and identity APIs; built Playwright scripts for end-to-end verification testing.',
+      'Validated DigiLocker, OCR, digital signature and identity APIs, and wrote Playwright scripts to test the verification journey end to end.',
     tech: ['Playwright', 'API Testing', 'OCR', 'DigiLocker', 'E2E'],
   },
   {
-    title: 'ZeoCRM',
+    title: 'ZeoSign',
+    subtitle: 'e-Signature',
     description:
-      'Implemented Playwright scripts from inquiry creation to university commission invoice flow, covering CRM, application tracking, and payment workflows.',
-    tech: ['Playwright', 'CRM', 'E2E Testing', 'Payment Flows'],
+      'Tested cloud-based signing workflows, including individual, sequential and parallel signing orders, DSC (Digital Signature Certificate) signing and signature validation.',
+    tech: ['E-Signature', 'DSC', 'Signing Workflows', 'Signature Validation'],
   },
   {
-    title: 'ZeoSign',
+    title: 'AI Test Agent',
+    subtitle: 'LLM-Driven Browser Testing',
     description:
-      'Tested cloud-based e-signature workflows for compliant digital signing and signature validation across multiple document types.',
-    tech: ['E-Signature', 'Digital Signing', 'Compliance', 'API Testing'],
+      'Built an agent where a local LLM turns plain-English test goals into browser actions and returns pass/fail verdicts, screenshots and a report.',
+    tech: ['Python', 'Playwright', 'Ollama', 'Local LLM'],
+  },
+  {
+    title: 'ZeoCall',
+    subtitle: 'Internal Calling System',
+    description:
+      'Developed, maintain and test an office calling system built on Asterisk and FreePBX using VoIP.',
+    tech: ['Asterisk', 'FreePBX', 'VoIP'],
+  },
+  {
+    title: 'ZeoGenie',
+    subtitle: 'Form Automation',
+    description:
+      'Built Selenium WebDriver workflows that fill university application forms automatically, with dynamic field handling, validation and user interaction testing.',
+    tech: ['Selenium WebDriver', 'Form Automation', 'Validation'],
   },
 ];
 
@@ -114,7 +141,7 @@ const EDUCATION_DATA = [
   },
   {
     title: 'B.Sc. Graphics and Web Designing',
-    org: 'Chandigarh Group of Colleges, Landran',
+    org: 'Chandigarh Group of Colleges',
     period: '2021 – 2024',
     location: 'Punjab',
     grade: 'CGPA: 8.03',
@@ -132,12 +159,13 @@ const EDUCATION_DATA = [
 
 const CERTIFICATIONS_DATA = [
   {
-    title: 'ISTQB Certified Tester – Foundation Level (CTFL)',
+    title: 'ISTQB Certified Tester, Foundation Level (CTFL)',
     issuer: 'ISTQB International',
   },
   {
-    title: 'UiPath Agentic Automation Developer Associate',
+    title: 'UiPath Agentic Automation Developer Associate Training',
     issuer: 'UiPath Academy',
+    status: 'Training',
   },
 ];
 
@@ -201,7 +229,7 @@ function Navbar({ dark, onToggleDark }) {
 
           {/* Resume CTA */}
           <motion.a
-            href="#"
+            href={`${import.meta.env.BASE_URL}Shyam_Dua_Resume.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300"
@@ -288,7 +316,7 @@ function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            <span className="gradient-text">QA Engineer</span>
+            <span className="gradient-text">Junior QA Engineer</span>
           </motion.div>
 
           <motion.p
@@ -297,8 +325,8 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            QA Engineer with hands-on experience in manual testing, automation testing,
-            API testing, and STLC across Fintech, SaaS, and digital verification platforms.
+            I test Fintech, SaaS and document verification products end to end, from UI and API
+            to database, and automate regression flows with Playwright and Selenium.
           </motion.p>
 
           {/* Stats row */}
@@ -309,8 +337,8 @@ function HeroSection() {
             transition={{ duration: 0.8, delay: 0.5 }}
           >
             {[
-              { value: '4+', label: 'Projects' },
-              { value: '15+', label: 'Skills' },
+              { value: '6', label: 'Projects' },
+              { value: '25+', label: 'Skills' },
               { value: '2', label: 'Certifications' },
             ].map((s, i) => (
               <div key={i} className="text-center">
@@ -364,9 +392,9 @@ function HeroSection() {
 function AboutSection() {
   const highlights = [
     { icon: CheckCircle2, label: 'ISTQB Certified', color: 'text-green-400' },
-    { icon: Zap, label: 'Automation Expert', color: 'text-yellow-400' },
-    { icon: Shield, label: 'Security Tester', color: 'text-purple-400' },
-    { icon: Terminal, label: 'API Testing Pro', color: 'text-cyan-400' },
+    { icon: Zap, label: 'Test Automation', color: 'text-yellow-400' },
+    { icon: Shield, label: 'Security Testing', color: 'text-purple-400' },
+    { icon: Terminal, label: 'API Testing', color: 'text-cyan-400' },
     { icon: Bug, label: 'Bug Hunter', color: 'text-red-400' },
     { icon: Database, label: 'DB Testing', color: 'text-blue-400' },
   ];
@@ -377,7 +405,7 @@ function AboutSection() {
         <SectionTitle
           title="About Me"
           accent="// who I am"
-          subtitle="Passionate QA engineer dedicated to delivering quality software through systematic testing strategies."
+          subtitle="Detail-oriented in finding, reporting and retesting defects to support reliable releases."
         />
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -390,20 +418,18 @@ function AboutSection() {
             transition={{ duration: 0.8 }}
           >
             <p className="text-gray-300 text-lg leading-relaxed">
-              I'm a <span className="text-cyan-400 font-semibold">Quality Assurance Engineer</span> and
-              MCA student at Chitkara University, currently interning at{' '}
-              <span className="text-purple-400 font-semibold">Zeonix Global Private Limited</span>{' '}
-              in Chandigarh.
+              I'm a <span className="text-cyan-400 font-semibold">Junior QA Engineer</span> at{' '}
+              <span className="text-purple-400 font-semibold">Zeonix Global Pvt. Ltd.</span>{' '}
+              in Chandigarh, where I started as a QA intern. I studied MCA at Chitkara University.
             </p>
             <p className="text-gray-400 leading-relaxed">
-              My expertise spans the full STLC — from manual and functional testing to advanced
-              automation with Selenium and Playwright. I specialize in API testing, database
-              validation, and have hands-on experience with Fintech, SaaS, and digital
-              verification platforms.
+              I test Fintech, SaaS and document verification products end to end, from UI and API
+              to database. I automate regression flows with Playwright and Selenium and validate
+              APIs in Postman.
             </p>
             <p className="text-gray-400 leading-relaxed">
-              I'm passionate about building robust test frameworks that catch bugs before users
-              do — combining automation efficiency with methodical manual testing judgment.
+              I've also built an AI-powered test agent that turns plain-English test goals into
+              browser actions and reports the results.
             </p>
 
             {/* Highlight chips */}
@@ -439,8 +465,8 @@ function AboutSection() {
                 <div className="font-mono text-sm space-y-3">
                   {[
                     { key: 'name', value: '"Shyam Dua"', color: 'text-cyan-400' },
-                    { key: 'role', value: '"QA Engineer"', color: 'text-purple-400' },
-                    { key: 'location', value: '"Chandigarh, India"', color: 'text-yellow-400' },
+                    { key: 'role', value: '"Junior QA Engineer"', color: 'text-purple-400' },
+                    { key: 'location', value: '"Zirakpur, Punjab"', color: 'text-yellow-400' },
                     { key: 'experience', value: '"Jan 2026 – Present"', color: 'text-green-400' },
                     { key: 'education', value: '"MCA, Chitkara Univ."', color: 'text-pink-400' },
                     { key: 'cgpa', value: '8.60', color: 'text-orange-400' },
@@ -534,7 +560,7 @@ function ProjectsSection() {
         <SectionTitle
           title="Projects"
           accent="// what I've built"
-          subtitle="Real-world QA automation and testing projects across Fintech and SaaS platforms."
+          subtitle="Test automation, API testing and tools I've built across Fintech, SaaS and verification products."
         />
         <div className="grid md:grid-cols-2 gap-8">
           {PROJECTS_DATA.map((project, i) => (
@@ -572,7 +598,7 @@ function CertificationsSection() {
         <SectionTitle
           title="Certifications"
           accent="// credentials"
-          subtitle="Internationally recognized certifications validating QA expertise."
+          subtitle="Certification and training in software testing and automation."
         />
         <div className="grid sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
           {CERTIFICATIONS_DATA.map((cert, i) => (
@@ -637,7 +663,7 @@ function ContactSection() {
             <div className="space-y-4">
               {[
                 { icon: Mail, label: 'Email', value: 'shyamdua234@gmail.com', href: 'mailto:shyamdua234@gmail.com' },
-                { icon: MapPin, label: 'Location', value: 'Chandigarh, India', href: null },
+                { icon: MapPin, label: 'Location', value: 'Zirakpur, Punjab', href: null },
                 { icon: Phone, label: 'Open To', value: 'QA Roles', href: null },
               ].map((item, i) => (
                 <motion.div
@@ -669,12 +695,14 @@ function ContactSection() {
             {/* Social links */}
             <div className="flex gap-3">
               {[
-                { icon: Github, label: 'GitHub' },
-                { icon: Linkedin, label: 'LinkedIn' },
+                { icon: Github, label: 'GitHub', href: 'https://github.com/Samz0001' },
+                { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/shyam-dua-a3513b301' },
               ].map((s, i) => (
                 <motion.a
                   key={i}
-                  href="#"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2.5 glass rounded-xl text-gray-400 hover:text-cyan-400 hover:border-cyan-400/30 transition-all text-sm font-medium"
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.97 }}
@@ -767,7 +795,7 @@ function Footer() {
           <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
             <Shield className="w-3 h-3 text-white" />
           </div>
-          <span className="text-gray-500 text-sm font-mono">Shyam Dua — QA Engineer</span>
+          <span className="text-gray-500 text-sm font-mono">Shyam Dua | Junior QA Engineer</span>
         </div>
 
         <p className="text-gray-600 text-sm font-mono text-center">

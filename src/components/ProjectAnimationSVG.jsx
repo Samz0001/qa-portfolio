@@ -220,11 +220,93 @@ function ZeoSignAnimation() {
   );
 }
 
+function AITestAgentAnimation() {
+  const steps = ['open page', 'fill form', 'check result'];
+  return (
+    <svg viewBox="0 0 240 160" className="w-full h-full">
+      {/* Plain-English goal */}
+      <rect x="10" y="12" width="220" height="24" rx="6" fill="rgba(15,23,42,0.9)" stroke="rgba(124,58,237,0.5)" strokeWidth="1" />
+      <text x="20" y="27" fontSize="8" fill="#a78bfa" fontFamily="monospace">{'> "test the login flow"'}</text>
+      <motion.rect x="136" y="19" width="4" height="10" fill="#a78bfa"
+        animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }}
+      />
+      {/* LLM node */}
+      <motion.circle cx="45" cy="92" r="30" fill="none" stroke="#7c3aed" strokeWidth="1"
+        animate={{ opacity: [0.5, 0.1, 0.5] }} transition={{ duration: 2, repeat: Infinity }}
+      />
+      <circle cx="45" cy="92" r="23" fill="rgba(124,58,237,0.15)" stroke="#7c3aed" strokeWidth="1.5" />
+      <text x="45" y="96" fontSize="11" fill="#a78bfa" fontFamily="monospace" fontWeight="700" textAnchor="middle">LLM</text>
+      {/* Link to browser */}
+      <motion.path d="M76 92 L98 92" fill="none" stroke="#00d4ff" strokeWidth="1.5" strokeDasharray="4 2"
+        animate={{ strokeDashoffset: [0, -12] }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+      />
+      {/* Browser */}
+      <rect x="100" y="48" width="130" height="88" rx="6" fill="rgba(15,23,42,0.9)" stroke="rgba(0,212,255,0.4)" strokeWidth="1" />
+      {['#ef4444', '#f59e0b', '#10b981'].map((c, i) => <circle key={c} cx={110 + i * 8} cy="57" r="2" fill={c} />)}
+      {steps.map((step, i) => (
+        <g key={step}>
+          <text x="112" y={79 + i * 20} fontSize="8" fill="#94a3b8" fontFamily="monospace">{step}</text>
+          <motion.text x="220" y={79 + i * 20} fontSize="8" fill="#10b981" fontFamily="monospace" fontWeight="700" textAnchor="end"
+            animate={{ opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 3, times: [0, 0.1, 0.9, 1], delay: i * 0.5, repeat: Infinity, repeatDelay: 1 }}
+          >
+            PASS
+          </motion.text>
+        </g>
+      ))}
+      <text x="120" y="152" fontSize="9" fill="rgba(148,163,184,0.5)" fontFamily="monospace" textAnchor="middle">AI TEST AGENT</text>
+    </svg>
+  );
+}
+
+function ZeoCallAnimation() {
+  const phones = [
+    { x: 40, y: 38, ext: '101' },
+    { x: 200, y: 38, ext: '102' },
+    { x: 40, y: 112, ext: '103' },
+    { x: 200, y: 112, ext: '104' },
+  ];
+  return (
+    <svg viewBox="0 0 240 160" className="w-full h-full">
+      {/* Lines to PBX */}
+      {phones.map((p, i) => (
+        <motion.line key={p.ext} x1="120" y1="75" x2={p.x} y2={p.y}
+          stroke="#00d4ff" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.5"
+          animate={{ strokeDashoffset: [0, i % 2 ? 14 : -14] }}
+          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+        />
+      ))}
+      {/* PBX server */}
+      <rect x="90" y="52" width="60" height="46" rx="6" fill="#0f172a" stroke="#7c3aed" strokeWidth="1.5" />
+      <text x="120" y="73" fontSize="11" fill="#a78bfa" fontFamily="monospace" fontWeight="700" textAnchor="middle">PBX</text>
+      {[0, 1, 2].map((i) => (
+        <motion.circle key={i} cx={110 + i * 10} cy="86" r="2.5" fill="#10b981"
+          animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.3 }}
+        />
+      ))}
+      {/* Extensions */}
+      {phones.map((p, i) => (
+        <g key={p.ext}>
+          <motion.circle cx={p.x} cy={p.y} r="24" fill="none" stroke="#00d4ff" strokeWidth="1"
+            animate={{ opacity: [0, 0.6, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.6, repeatDelay: 0.9 }}
+          />
+          <circle cx={p.x} cy={p.y} r="18" fill="#0f172a" stroke="#00d4ff" strokeWidth="1.5" />
+          <text x={p.x} y={p.y + 3} fontSize="9" fill="#00d4ff" fontFamily="monospace" fontWeight="700" textAnchor="middle">{p.ext}</text>
+        </g>
+      ))}
+      <text x="120" y="152" fontSize="9" fill="rgba(148,163,184,0.5)" fontFamily="monospace" textAnchor="middle">VOIP CALLING SYSTEM</text>
+    </svg>
+  );
+}
+
 const animationMap = {
   ZeoGenie: ZeoGenieAnimation,
   ZeoVerify: ZeoVerifyAnimation,
   ZeoCRM: ZeoCRMAnimation,
   ZeoSign: ZeoSignAnimation,
+  'AI Test Agent': AITestAgentAnimation,
+  ZeoCall: ZeoCallAnimation,
 };
 
 export default function ProjectAnimationSVG({ project }) {
